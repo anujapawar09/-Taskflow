@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .container { width: 100%; max-width: 520px; }
+    h1 { font-size: 1.8rem; margin-bottom: 24px; color: #38bdf8; }
+    form { display: flex; gap: 8px; margin-bottom: 28px; }
+    input[type="text"] {
+      flex: 1; padding: 10px 14px;
+      border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #e2e8f0; font-size: 1rem;
+    }
+    button[type="submit"] {
+      padding: 10px 18px; background: #38bdf8;
+      color: #0f172a; border: none; border-radius: 8px;
+      font-weight: 600; cursor: pointer;
+    }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    li {
+      background: #1e293b; border-radius: 10px;
+      padding: 12px 16px; display: flex;
+      align-items: center; gap: 12px;
+    }
+    li.done span { text-decoration: line-through; color: #64748b; }
+    li span { flex: 1; font-size: 0.97rem; }
+    a { font-size: 0.82rem; color: #94a3b8; text-decoration: none; }
+    a:hover { color: #f87171; }
+    .toggle-btn {
+      background: none; border: 2px solid #38bdf8;
+      border-radius: 50%; width: 20px; height: 20px;
+      cursor: pointer; flex-shrink: 0;
+    }
+    li.done .toggle-btn { background: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ TaskFlow</h1>
+    <form action="/add" method="POST">
+      <input type="text" name="title" placeholder="Add a new task..." required />
+      <button type="submit">Add</button>
+    </form>
+    <ul>
+      {% for task in tasks %}
+      <li class="{{ 'done' if task.done else '' }}">
+        <a href="/toggle/{{ task.id }}">
+          <button class="toggle-btn" title="Toggle"></button>
+        </a>
+        <span>{{ task.title }}</span>
+        <a href="/delete/{{ task.id }}">✕ delete</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
